@@ -1,0 +1,6 @@
+# Guitar Fretboard Explorer – Python dependencies
+# tkinter is included with Python 3 (no install needed)
+
+# Required for audio (plucked-string synthesis)
+pygame>=2.1.0
+numpy>=1.21.0
