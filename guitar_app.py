@@ -32,7 +32,7 @@ STRING_NAMES = ['E', 'A', 'D', 'G', 'B', 'e']
 
 CHORD_INTERVALS = {
     '': [0, 4, 7], 'maj': [0, 4, 7],
-    'm': [0, 3, 7], 'min': [0, 3, 7],
+    'm': [0, 3, 7],
     '5': [0, 7],
     '6': [0, 4, 7, 9], 'm6': [0, 3, 7, 9],
     '7': [0, 4, 7, 10], 'maj7': [0, 4, 7, 11],
@@ -52,29 +52,29 @@ OPEN_VOICINGS = {
     'E': [0, 2, 2, 1, 0, 0], 'Em': [0, 2, 2, 0, 0, 0],
     'E7': [0, 2, 0, 1, 0, 0], 'Em7': [0, 2, 0, 0, 0, 0],
     'Emaj7': [0, 2, 1, 1, 0, 0], 'Eaug': [0, 3, 2, 1, 1, 0],
-    'Edim': [0, 1, 2, 3, -1, -1], 'Esus4': [0, 2, 2, 2, 0, 0],
+    'Edim': [0, 1, 2, 0, -1, -1], 'Esus4': [0, 2, 2, 2, 0, 0],
     'A': [-1, 0, 2, 2, 2, 0], 'Am': [-1, 0, 2, 2, 1, 0],
     'A7': [-1, 0, 2, 0, 2, 0], 'Am7': [-1, 0, 2, 0, 1, 0],
     'Amaj7': [-1, 0, 2, 1, 2, 0], 'Aaug': [-1, 0, 3, 2, 2, 1],
-    'Adim': [-1, 0, 1, 2, -1, -1], 'Asus2': [-1, 0, 2, 2, 0, 0],
+    'Adim': [-1, 0, 1, 2, 1, -1], 'Asus2': [-1, 0, 2, 2, 0, 0],
     'Asus4': [-1, 0, 2, 2, 3, 0],
     'D': [-1, -1, 0, 2, 3, 2], 'Dm': [-1, -1, 0, 2, 3, 1],
     'D7': [-1, -1, 0, 2, 1, 2], 'Dm7': [-1, -1, 0, 2, 1, 1],
     'Dmaj7': [-1, -1, 0, 2, 2, 2], 'Daug': [-1, -1, 0, 3, 3, 2],
     'Ddim': [-1, -1, 0, 1, 3, 1], 'Dsus2': [-1, -1, 0, 2, 3, 0],
-    'Dsus4': [-1, -1, 0, 2, 3, 3], 'Dadd9': [-1, -1, 0, 2, 3, 0],
+    'Dsus4': [-1, -1, 0, 2, 3, 3], 'Dadd9': [-1, -1, 4, 2, 3, 0],
     'G': [3, 2, 0, 0, 0, 3], 'Gm': [3, 5, 5, 3, 3, 3],
     'G7': [3, 2, 0, 0, 0, 1], 'Gm7': [3, 5, 3, 3, 3, 3],
     'Gmaj7': [3, 2, 0, 0, 0, 2], 'Gaug': [3, 2, 1, 0, 0, 3],
-    'Gsus2': [3, 2, 0, 2, 3, 3], 'Gsus4': [3, 3, 0, 0, 1, 3],
+    'Gsus2': [3, 0, 0, 2, 3, 3], 'Gsus4': [3, 3, 0, 0, 1, 3],
     'Gadd9': [3, 2, 0, 2, 0, 3],
     'C': [-1, 3, 2, 0, 1, 0], 'Cm': [-1, 3, 5, 5, 4, 3],
     'C7': [-1, 3, 2, 3, 1, 0], 'Cm7': [-1, 3, 5, 3, 4, 3],
     'Cmaj7': [-1, 3, 2, 0, 0, 0], 'Caug': [-1, 3, 2, 1, 1, 0],
     'Csus2': [-1, 3, 5, 5, 3, 3], 'Csus4': [-1, 3, 3, 0, 1, 1],
     'Cadd9': [-1, 3, 2, 0, 3, 0],
-    'F': [1, 1, 2, 3, 3, 1], 'Fm': [1, 3, 3, 1, 1, 1],
-    'F7': [1, 1, 2, 1, 1, 1], 'Fm7': [1, 3, 1, 1, 1, 1],
+    'F': [1, 3, 3, 2, 1, 1], 'Fm': [1, 3, 3, 1, 1, 1],
+    'F7': [1, 3, 1, 2, 1, 1], 'Fm7': [1, 3, 1, 1, 1, 1],
     'Fmaj7': [-1, -1, 3, 2, 1, 0], 'Fsus2': [-1, -1, 3, 0, 1, 1],
     'B': [-1, 2, 4, 4, 4, 2], 'Bm': [-1, 2, 4, 4, 3, 2],
     'B7': [-1, 2, 1, 2, 0, 2], 'Bm7': [-1, 2, 0, 2, 0, 2],
@@ -82,10 +82,10 @@ OPEN_VOICINGS = {
     'Bsus4': [-1, 2, 4, 4, 5, 2],
     'Bb': [-1, 1, 3, 3, 3, 1], 'Bbm': [-1, 1, 3, 3, 2, 1],
     'Bb7': [-1, 1, 3, 1, 3, 1], 'Bbmaj7': [-1, 1, 3, 2, 3, 1],
-    'Ab': [4, 4, 6, 6, 6, 4], 'Abm': [4, 4, 6, 6, 5, 4],
-    'Ab7': [4, 4, 6, 4, 6, 4],
+    'Ab': [4, 6, 6, 5, 4, 4], 'Abm': [4, 6, 6, 4, 4, 4],
+    'Ab7': [4, 6, 4, 5, 4, 4],
     'Eb': [-1, -1, 1, 3, 4, 3], 'Ebm': [-1, -1, 1, 3, 4, 2],
-    'Db': [-1, 4, 3, 1, 2, 1], 'Dbm': [-1, 4, 2, 1, 2, 1],
+    'Db': [-1, 4, 3, 1, 2, 1], 'Dbm': [-1, 4, 6, 6, 5, 4],
     'Gb': [2, 4, 4, 3, 2, 2], 'Gbm': [2, 4, 4, 2, 2, 2],
 }
 
@@ -183,13 +183,17 @@ def get_voicing(chord_text: str):
     root = parsed['root']
     quality = parsed['quality']
 
+    shape_candidates = []
     if quality in E_SHAPE:
         diff = (root - 4 + 12) % 12
-        return [fret + diff if fret >= 0 else -1 for fret in E_SHAPE[quality]]
+        shape_candidates.append([fret + diff if fret >= 0 else -1 for fret in E_SHAPE[quality]])
     if quality in A_SHAPE:
         diff = (root - 9 + 12) % 12
-        return [-1 if idx == 0 else (fret + diff if fret >= 0 else -1)
-                for idx, fret in enumerate(A_SHAPE[quality])]
+        shape_candidates.append([-1 if idx == 0 else (fret + diff if fret >= 0 else -1)
+                                 for idx, fret in enumerate(A_SHAPE[quality])])
+    if shape_candidates:
+        return min(shape_candidates,
+                   key=lambda v: max((f for f in v if f >= 0), default=0))
 
     intervals = CHORD_INTERVALS.get(quality)
     if not intervals:
@@ -225,7 +229,13 @@ def chord_candidates(notes):
                 label = NOTE_NAMES[root] + display_quality(quality)
                 candidates.append((len(intervals), root, label))
     candidates.sort(key=lambda item: (-item[0], item[1], item[2]))
-    return [label for _, _, label in candidates]
+    seen = set()
+    unique = []
+    for _, _, label in candidates:
+        if label not in seen:
+            seen.add(label)
+            unique.append(label)
+    return unique
 
 
 def identify_chord(frets):
@@ -408,6 +418,7 @@ class GuitarApp(tk.Tk):
         self.canvas.bind('<MouseWheel>', self._on_mousewheel)
         self.canvas.bind('<Button-4>', self._on_mousewheel)
         self.canvas.bind('<Button-5>', self._on_mousewheel)
+        self.canvas.bind('<Configure>', lambda _e: self._draw_fretboard())
 
         self.fret_lbl = tk.Label(parent, text='Frets 0 - 6', bg=APP_BG, fg=TEXT_LIGHT,
                                  font=('Helvetica', 10))
