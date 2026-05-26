@@ -259,21 +259,47 @@ def identify_chord(frets):
     return None
 
 
-def karplus_strong(midi_note: int, duration: float = 2.0):
+def karplus_strong(midi_note: int, duration: float = 2.0, brightness: float = 0.996,
+                   warmth: int = 2, body_mix: float = 0.12, volume: float = 0.65):
     freq = 440.0 * (2.0 ** ((midi_note - 69) / 12.0))
     n_samples = int(SAMPLE_RATE * duration)
-    period = max(1, int(SAMPLE_RATE / freq))
-    buf = np.random.uniform(-1.0, 1.0, period).astype(np.float64)
+    period = max(2, int(round(SAMPLE_RATE / freq)))
+    buf = np.random.uniform(-volume, volume, period).astype(np.float64)
+
+    # Low-pass pre-filter passes: more passes = darker/warmer tone
+    for _ in range(warmth):
+        for i in range(period):
+            buf[i] = 0.5 * (buf[i] + buf[(i + 1) % period])
+
     output = np.zeros(n_samples, dtype=np.float64)
-    for index in range(n_samples):
-        output[index] = buf[index % period]
-        buf[index % period] = 0.996 * 0.5 * (buf[index % period] + buf[(index + 1) % period])
-    attack = min(320, n_samples)
-    env = np.ones(n_samples, dtype=np.float64)
-    env[:attack] = np.linspace(0.0, 1.0, attack)
-    fade_start = int(n_samples * 0.5)
-    env[fade_start:] = np.linspace(1.0, 0.0, n_samples - fade_start)
-    return (output * env * 0.65).astype(np.float32)
+    for i in range(n_samples):
+        idx = i % period
+        nxt = (idx + 1) % period
+        output[i] = buf[idx]
+        buf[idx] = brightness * 0.5 * (buf[idx] + buf[nxt])
+
+    # 3 ms attack fade — sharper than the old 320-sample ramp
+    fade_samples = min(int(0.003 * SAMPLE_RATE), n_samples)
+    if fade_samples > 0:
+        output[:fade_samples] *= np.linspace(0.0, 1.0, fade_samples)
+
+    # Body resonance: exponentially-decaying sine adds acoustic warmth
+    if body_mix > 0:
+        decay = 4.0 / max(duration, 0.01)
+        t = np.arange(n_samples) / SAMPLE_RATE
+        output += body_mix * volume * np.exp(-decay * t) * np.sin(2.0 * np.pi * freq * t)
+
+    return output.astype(np.float32)
+
+
+def _string_params(string_idx: int):
+    """Return (brightness, warmth, body_mix, volume) interpolated across the 6 strings."""
+    t = string_idx / 5.0  # 0.0 = low E, 1.0 = high e
+    brightness = random.uniform(0.992 + t * 0.006, 0.997 + t * 0.0025)
+    warmth = round(3 - t * 3)          # 3 passes on low E, 0 on high e
+    body_mix = 0.15 - t * 0.09         # 0.15 on low E, 0.06 on high e
+    volume = random.uniform(0.55 - t * 0.10, 0.75 - t * 0.05)
+    return brightness, warmth, body_mix, volume
 
 
 def init_audio() -> bool:
@@ -311,15 +337,19 @@ def play_chord_audio(frets, volume=0.7):
 
     def _play():
         try:
-            for string_index, fret in enumerate(frets):
-                if fret < 0:
-                    continue
+            active = [(i, f) for i, f in enumerate(frets) if f >= 0]
+            strum_time = random.uniform(0.025, 0.055)
+            delay_per = strum_time / max(len(active), 1)
+            for string_index, fret in active:
                 midi = STRING_MIDI[string_index] + fret
-                sound = pygame.sndarray.make_sound(make_sound_array(karplus_strong(midi)))
+                brightness, warmth, body_mix, vol = _string_params(string_index)
+                waveform = karplus_strong(midi, brightness=brightness, warmth=warmth,
+                                         body_mix=body_mix, volume=vol)
+                sound = pygame.sndarray.make_sound(make_sound_array(waveform))
                 sound.set_volume(max(0.0, min(1.0, float(volume))))
                 remember_sound(sound)
                 sound.play()
-                threading.Event().wait(0.045)
+                threading.Event().wait(delay_per)
         except Exception:
             pass
 
